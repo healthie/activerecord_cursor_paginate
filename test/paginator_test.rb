@@ -80,6 +80,26 @@ class PaginatorTest < Minitest::Test
     assert_equal Project.order(name: :desc, organization_id: :asc, id: :asc).to_a, records
   end
 
+  def test_paginating_backward_by_nullable_cursor_column_in_asc_order
+    expected = Project.order(name: :asc, id: :asc).to_a
+    pages = Project.cursor_paginate(order: { name: :asc }, nullable_columns: [:name], limit: 1).pages.to_a
+
+    pages.each_with_index do |page, index|
+      p = Project.cursor_paginate(before: page.previous_cursor, order: { name: :asc }, nullable_columns: [:name])
+      assert_equal expected.take(index), p.fetch.records
+    end
+  end
+
+  def test_paginating_backward_by_nullable_cursor_column_in_desc_order
+    expected = Project.order(name: :desc, id: :asc).to_a
+    pages = Project.cursor_paginate(order: { name: :desc }, nullable_columns: [:name], limit: 1).pages.to_a
+
+    pages.each_with_index do |page, index|
+      p = Project.cursor_paginate(before: page.previous_cursor, order: { name: :desc }, nullable_columns: [:name])
+      assert_equal expected.take(index), p.fetch.records
+    end
+  end
+
   def test_paginating_backward_from_the_end
     p = User.cursor_paginate(limit: 3, forward_pagination: false)
 
