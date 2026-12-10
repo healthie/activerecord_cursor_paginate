@@ -319,8 +319,6 @@ class PaginatorTest < Minitest::Test
   end
 
   def test_works_with_composite_primary_keys
-    skip if ActiveRecord.gem_version < Gem::Version.new("7.1")
-
     p1 = CpkUser.cursor_paginate(limit: 2)
     page1 = p1.fetch
     assert_equal([[1, 3], [1, 7]], page1.records.pluck(:company_id, :id))
