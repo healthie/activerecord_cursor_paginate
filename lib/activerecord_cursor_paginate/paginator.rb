@@ -273,7 +273,7 @@ module ActiveRecordCursorPaginate
           if index == 0
             where_clause = arel_column.public_send(operator, value)
           elsif value.nil?
-            if nulls_at_end?(direction)
+            if nulls_at_end?(pagination_direction(direction))
               # We are at the section with nulls, which is at the end ([x, x, null, null, null])
               where_clause = arel_column.eq(nil).and(previous_where_clause)
             else
@@ -286,7 +286,7 @@ module ActiveRecordCursorPaginate
               arel_column.eq(value).and(previous_where_clause)
             )
 
-            if nullable_column?(column) && nulls_at_end?(direction)
+            if nullable_column?(column) && nulls_at_end?(pagination_direction(direction))
               # Since column's value is not null, nulls can only be at the end.
               where_clause = arel_column.eq(nil).or(where_clause)
             end
