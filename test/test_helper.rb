@@ -19,12 +19,10 @@ ActiveRecord::Schema.define do
     t.timestamps
   end
 
-  if ActiveRecord.gem_version >= Gem::Version.new("7.1")
-    create_table :cpk_users, primary_key: [:company_id, :id] do |t|
-      t.integer :company_id
-      t.integer :id
-      t.timestamps
-    end
+  create_table :cpk_users, primary_key: [:company_id, :id] do |t|
+    t.integer :company_id
+    t.integer :id
+    t.timestamps
   end
 
   create_table :projects do |t|
@@ -81,7 +79,7 @@ users = [
   { id: 8, company_id: 3, created_at: 8.minutes.ago }
 ]
 User.insert_all!(users)
-CpkUser.insert_all!(users) if ActiveRecord.gem_version >= Gem::Version.new("7.1")
+CpkUser.insert_all!(users)
 
 projects = [
   { id: 1, user_id: 2, organization_id: 2, stars: 5, name: "Ruby on Rails" },

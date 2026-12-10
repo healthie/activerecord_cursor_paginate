@@ -11,7 +11,7 @@ Gem::Specification.new do |spec|
   spec.summary = "Cursor-based pagination for ActiveRecord."
   spec.homepage = "https://github.com/healthie/activerecord_cursor_paginate"
   spec.license = "MIT"
-  spec.required_ruby_version = ">= 2.7"
+  spec.required_ruby_version = ">= 3.3"
 
   spec.metadata["homepage_uri"] = spec.homepage
   spec.metadata["source_code_uri"] = spec.homepage
@@ -20,5 +20,5 @@ Gem::Specification.new do |spec|
   spec.files = Dir["**/*.{md,txt}", "{lib}/**/*"]
   spec.require_paths = ["lib"]
 
-  spec.add_dependency "activerecord", ">= 7.0"
+  spec.add_dependency "activerecord", ">= 7.2"
 end

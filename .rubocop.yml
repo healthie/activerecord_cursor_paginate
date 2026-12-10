@@ -1,8 +1,8 @@
-require:
+plugins:
   - rubocop-minitest
 
 AllCops:
-  TargetRubyVersion: 2.7
+  TargetRubyVersion: 3.3
   NewCops: enable
   SuggestExtensions: false
 
@@ -24,6 +24,9 @@ Style/IfUnlessModifier:
 Style/GuardClause:
   Enabled: false
 
+Style/ArgumentsForwarding:
+  Enabled: false
+
 Layout/EmptyLinesAroundAccessModifier:
   EnforcedStyle: only_before
 
@@ -33,7 +36,7 @@ Layout/IndentationConsistency:
 Layout/LineLength:
   Enabled: false
 
-Naming/PredicateName:
+Naming/PredicatePrefix:
   AllowedMethods:
     - is_a?
     - has_previous?

@@ -12,8 +12,8 @@ To learn more about cursor pagination, check out the _"How does it work?"_ secti
 
 ## Requirements
 
-- Ruby 2.7+
-- Rails (ActiveRecord) 7.0+
+- Ruby 3.3+
+- Rails (ActiveRecord) 7.2+
 
 If you need support for older ruby and rails, please open an issue.
 
