@@ -1,5 +1,7 @@
 ## master (unreleased)
 
+## 0.5.0 (2026-12-10)
+
 - Drop support for Ruby < 3.3 and Active Record < 7.2
 - Fix paginating backward over nullable columns
 

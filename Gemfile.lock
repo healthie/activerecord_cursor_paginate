@@ -1,7 +1,7 @@
 PATH
   remote: .
   specs:
-    activerecord_cursor_paginate (0.4.1)
+    activerecord_cursor_paginate (0.5.0)
       activerecord (>= 7.2)
 
 GEM
@@ -125,7 +125,7 @@ DEPENDENCIES
 CHECKSUMS
   activemodel (8.1.4.1) sha256=063caf105372fbc98b2d789e4be23de63ac5c043f7d9330f04e2caddb7012805
   activerecord (8.1.4.1) sha256=bd65599ca0b5d210937f835d42c7aff69d271741c75aab022730be6cbce67e87
-  activerecord_cursor_paginate (0.4.1)
+  activerecord_cursor_paginate (0.5.0)
   activesupport (8.1.4.1) sha256=16ac4f341ca65c85a1fcdb8ac73f68891aae9e3c4a6f9c3a27daed8b00017ed7
   ast (2.4.3) sha256=954615157c1d6a382bc27d690d973195e79db7f55e9765ac7c481c60bdb4d383
   base64 (0.3.0) sha256=27337aeabad6ffae05c265c450490628ef3ebd4b67be58257393227588f5a97b
