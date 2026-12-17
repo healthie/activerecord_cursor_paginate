@@ -1,5 +1,7 @@
 ## master (unreleased)
 
+## 0.5.1 (2026-12-18)
+
 - Fix potential DOS when parsing a cursor
 
 ## 0.5.0 (2026-12-10)
