@@ -36,8 +36,10 @@ module ActiveRecordCursorPaginate
       private
         def deserialize_time_if_needed(value)
           if value.is_a?(String) && value.start_with?(TIMESTAMP_PREFIX)
-            seconds_with_frac = value.delete_prefix(TIMESTAMP_PREFIX).to_r / (10**6)
-            Time.at(seconds_with_frac).utc
+            timestamp = value.delete_prefix(TIMESTAMP_PREFIX).to_i
+            seconds = timestamp / (10**6)
+            useconds = timestamp % (10**6)
+            Time.at(seconds, useconds, :usec).utc
           else
             value
           end
